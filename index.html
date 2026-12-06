@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Rozi — ألعاب روزي التعليمية</title>
+<title>روزي لاند — Rozi Land</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Baloo+Bhaijaan+2:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -348,7 +348,7 @@
 </div>
 
 <div class="topbar">
-  <div class="brand"><span class="logo">🐥</span><span>روزي <span class="en">Rozi</span></span></div>
+  <div class="brand"><span class="logo">🐥</span><span>روزي لاند <span class="en">Rozi Land</span></span></div>
   <div class="spacer"></div>
   <button class="iconbtn off" id="musicBtn" title="الموسيقى" onclick="toggleMusic()">🎵</button>
   <button class="iconbtn" id="soundBtn" title="الصوت" onclick="toggleSound()">🔊</button>
@@ -387,7 +387,7 @@
 <section class="screen" id="welcome">
   <div class="welcome">
     <div class="wmascot">🐥</div>
-    <h1 class="title">أهلاً بك في عالم روزي! <span class="en">Welcome!</span></h1>
+    <h1 class="title">أهلاً بك في روزي لاند! <span class="en">Welcome!</span></h1>
     <p class="subtitle">شنو اسمك يا بطل؟ <span class="en" style="opacity:.6">What's your name?</span></p>
     <input id="nameInput" class="name-input" type="text" maxlength="20" placeholder="اكتب اسمك هنا…" autocomplete="off" onkeydown="if(event.key==='Enter')saveName()">
     <div><button class="pill primary big-start" onclick="saveName()">يلّا نبدأ! 🎉</button></div>
@@ -396,7 +396,7 @@
 
 <!-- ============ HOME ============ -->
 <section class="screen active" id="home">
-  <h1 class="title" id="homeTitle">مرحبًا في عالم روزي! <span class="en">Welcome!</span></h1>
+  <h1 class="title" id="homeTitle">مرحبًا في روزي لاند! <span class="en">Welcome!</span></h1>
   <p class="subtitle">اختر لعبة لتبدأ المرح والتعلّم ✨ <button class="pill change-name" onclick="changeName()">✏️ غيّر الاسم</button></p>
   <div class="home-grid">
     <button class="tile t-eng" onclick="openGame('eng')"><span class="emoji">🔤</span><span class="label-ar">الحروف الإنجليزية</span><span class="label-en en">ABC Letters</span></button>
@@ -747,7 +747,7 @@ function clearHot(){document.querySelectorAll(".dropzone.hot").forEach(z=>z.clas
 
 /* =========================================================  ROUTER  */
 function showScreen(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));document.getElementById(id).classList.add("active");document.getElementById("homeBtn").style.display=(id==="home"||id==="welcome")?"none":"grid";window.scrollTo(0,0);}
-function applyGreeting(){const name=store.get("rozi_name","");const t=document.getElementById("homeTitle");if(t)t.innerHTML=name?("مرحبًا "+esc(name)+"! 👋 <span class=\"en\">Hi!</span>"):'مرحبًا في عالم روزي! <span class="en">Welcome!</span>';}
+function applyGreeting(){const name=store.get("rozi_name","");const t=document.getElementById("homeTitle");if(t)t.innerHTML=name?("مرحبًا "+esc(name)+"! 👋 <span class=\"en\">Hi!</span>"):'مرحبًا في روزي لاند! <span class="en">Welcome!</span>';}
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
 function saveName(){const inp=document.getElementById("nameInput");const name=((inp&&inp.value)||"").trim().slice(0,20);store.set("rozi_name",name);applyGreeting();showScreen("home");happySound();confetti();mascotHappy();const g=name?("أهلاً "+name+"! هيا نلعب 🎉"):"أهلاً بك! هيا نلعب 🎉";setTimeout(()=>mascotSay(g),200);}
 function changeName(){const inp=document.getElementById("nameInput");if(inp)inp.value=store.get("rozi_name","");showScreen("welcome");setTimeout(()=>{if(inp){inp.focus();inp.select();}},120);}
