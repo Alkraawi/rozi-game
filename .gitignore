@@ -1,0 +1,10 @@
+# Dev / generation helpers — not needed for the published game
+audio/
+gen_audio.sh
+gen_en.sh
+gen_fruits.sh
+rozi_voices.js
+stylegame_dev.html
+_*.html
+.*.txt
+.ttstmp.txt
