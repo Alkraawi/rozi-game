@@ -1,5 +1,7 @@
 # Dev / generation helpers — not needed for the published game
 audio/
+.eltest/
+.samples/
 gen_audio.sh
 gen_en.sh
 gen_fruits.sh
@@ -8,3 +10,13 @@ stylegame_dev.html
 _*.html
 .*.txt
 .ttstmp.txt
+# voice generation working files
+gen_samples.sh
+*_audio_new.js
+*.mjs
+*.bak
+voice_samples.html
+edge_sample.html
+edge_dialects.html
+ana_arabic.html
+audio_check.html
